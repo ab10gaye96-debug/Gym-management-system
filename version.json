@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "releaseDate": "2024-01-15",
+  "buildNumber": 200,
+  "updateUrl": "https://your-server.com/updates/latest.json",
+  "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2024-01-15",
+      "changes": [
+        "Added dropdown navigation for cleaner UI",
+        "Implemented role-based access control",
+        "Added staff management system",
+        "Fixed navigation conflicts",
+        "Removed duplicate settings",
+        "Added 120+ features"
+      ],
+      "type": "major"
+    },
+    {
+      "version": "1.5.0",
+      "date": "2024-01-10",
+      "changes": [
+        "Added meal plans and nutrition tracking",
+        "Implemented badges and achievements",
+        "Added medical records tracking",
+        "Added ratings and reviews system"
+      ],
+      "type": "minor"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2024-01-01",
+      "changes": [
+        "Initial release",
+        "Basic member management",
+        "Attendance tracking",
+        "Payment processing"
+      ],
+      "type": "major"
+    }
+  ]
+}

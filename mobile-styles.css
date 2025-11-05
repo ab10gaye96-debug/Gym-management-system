@@ -1,0 +1,406 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #ff4500;
+    --secondary-color: #ff8c00;
+    --bg-gradient: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    --dark-bg: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-weight-bold: 700;
+    --font-weight-black: 900;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-black);
+    letter-spacing: 1px;
+}
+
+button {
+    font-family: var(--font-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: 
+        linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(45,45,45,0.9) 50%, rgba(26,26,26,0.95) 100%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200"><defs><pattern id="mobile-gym" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="1.5" fill="%23ff4500" opacity="0.1"/></pattern></defs><rect width="800" height="1200" fill="url(%23mobile-gym)"/><text x="50" y="300" font-size="150" opacity="0.03" fill="%23ff4500">🏋️</text><text x="500" y="700" font-size="130" opacity="0.03" fill="%23ff8c00">💪</text><text x="200" y="1000" font-size="110" opacity="0.02" fill="%23ffa500">🔥</text></svg>');
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 30% 20%, rgba(255,69,0,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255,140,0,0.12) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mobile-container {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(245,245,245,0.95));
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,69,0,0.3);
+    overflow: hidden;
+    min-height: 600px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid rgba(255,69,0,0.2);
+}
+
+.screen {
+    display: none;
+    animation: slideIn 0.3s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Login Screen */
+.login-header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    color: white;
+    padding: 60px 30px;
+    text-align: center;
+    position: relative;
+    border-bottom: 4px solid #ff4500;
+}
+
+.login-header::before {
+    content: '💪';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.05;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.login-header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ffffff, #ff8c00, #ff4500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+}
+
+.login-header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+#memberLoginForm {
+    padding: 40px 30px;
+}
+
+#memberLoginForm input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: var(--font-primary);
+    transition: border-color 0.3s;
+}
+
+#memberLoginForm input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255,69,0,0.1);
+}
+
+#memberLoginForm button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(255,69,0,0.3);
+    transition: all 0.3s;
+}
+
+#memberLoginForm button:hover {
+    box-shadow: 0 6px 20px rgba(255,69,0,0.5);
+    transform: translateY(-2px);
+}
+
+/* Member Dashboard */
+.mobile-header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    color: white;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #ff4500;
+    position: relative;
+}
+
+.mobile-header::before {
+    content: '🏋️';
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.05;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.logout-btn {
+    padding: 8px 15px;
+    background: rgba(220,20,60,0.2);
+    color: white;
+    border: 2px solid #dc143c;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #dc143c 0%, #ff1744 100%);
+    box-shadow: 0 3px 10px rgba(220,20,60,0.4);
+}
+
+.member-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.stat-box {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    font-size: 2em;
+    background: linear-gradient(to right, #ff4500, #ff8c00, #ffa500);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 5px;
+    font-weight: 900;
+}
+
+.stat-box p {
+    font-size: 12px;
+    color: #666;
+}
+
+.quick-checkin {
+    padding: 0 20px 20px;
+}
+
+.checkin-btn {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mobile-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.mobile-menu button {
+    padding: 20px;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mobile-menu button:hover {
+    background: var(--bg-gradient);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 5px 15px rgba(255,69,0,0.4);
+}
+
+/* Screen Header */
+.screen-header {
+    background: var(--dark-bg);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.screen-header h2 {
+    font-weight: var(--font-weight-black);
+    text-transform: uppercase;
+}
+
+.back-btn {
+    padding: 8px 15px;
+    background: rgba(255,69,0,0.2);
+    color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.back-btn:hover {
+    background: var(--bg-gradient);
+    box-shadow: 0 3px 10px rgba(255,69,0,0.4);
+}
+
+/* Content Areas */
+.profile-content,
+#myBookingsList,
+#availableClasses,
+#progressContent,
+#paymentHistory,
+#workoutPlans {
+    padding: 20px;
+}
+
+.info-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.info-card h3 {
+    color: #ff4500;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.info-card p {
+    margin: 5px 0;
+    color: #333;
+}
+
+.class-card {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.class-card h3 {
+    color: #ff4500;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.class-card button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.progress-chart {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: #ddd;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(255,69,0,0.5);
+}
+
+@media (max-width: 480px) {
+    .mobile-container {
+        border-radius: 0;
+        max-width: 100%;
+    }
+    
+    .member-stats {
+        grid-template-columns: 1fr;
+    }
+}

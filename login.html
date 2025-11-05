@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG Gym - Admin Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(26,26,26,0.95) 0%, rgba(45,45,45,0.9) 50%, rgba(26,26,26,0.95) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="gym-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="2" fill="%23ff4500" opacity="0.1"/><circle cx="25" cy="25" r="1.5" fill="%23ff8c00" opacity="0.08"/><circle cx="75" cy="75" r="1.5" fill="%23ff8c00" opacity="0.08"/></pattern></defs><rect width="1200" height="600" fill="url(%23gym-pattern)"/><text x="50" y="150" font-size="200" opacity="0.03" fill="%23ff4500">🏋️</text><text x="800" y="450" font-size="180" opacity="0.03" fill="%23ff8c00">💪</text><text x="400" y="500" font-size="150" opacity="0.02" fill="%23ffa500">🔥</text></svg>');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,69,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,140,0,0.12) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,69,0,0.03) 2px, rgba(255,69,0,0.03) 4px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-container {
+            background: linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(245,245,245,0.95));
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 2px rgba(255,69,0,0.3);
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255,69,0,0.2);
+        }
+        
+        .login-container::before {
+            content: '🏋️';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.03;
+            right: -20px;
+            bottom: -20px;
+            pointer-events: none;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #ff4500 0%, #ff8c00 50%, #ffa500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255,69,0,0.3);
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff4500;
+            box-shadow: 0 0 0 3px rgba(255,69,0,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255,69,0,0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,69,0,0.5);
+            background: linear-gradient(135deg, #ff5500 0%, #ffa500 100%);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .default-credentials {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .default-credentials h4 {
+            margin-bottom: 10px;
+        }
+
+        .default-credentials p {
+            margin: 5px 0;
+        }
+
+        .member-portal-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .member-portal-link a {
+            color: #ff4500;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .member-portal-link a:hover {
+            color: #ff8c00;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-8 md:p-12 max-w-md w-full border border-white/20">
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold text-white mb-3 flex items-center justify-center gap-3">
+                <span>🏋️</span>
+                <span class="bg-gradient-to-r from-purple-200 to-pink-200 bg-clip-text text-transparent">AG GYM</span>
+            </h1>
+            <p class="text-purple-200 text-lg">Admin & Staff Login</p>
+        </div>
+
+        <div id="errorMessage" class="hidden bg-red-500/20 border border-red-500/50 text-red-100 px-4 py-3 rounded-xl mb-4 backdrop-blur-sm"></div>
+
+        <form id="loginForm" class="space-y-5">
+            <div>
+                <label for="username" class="block text-white font-semibold mb-2">Username</label>
+                <input type="text" id="username" required autocomplete="username" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all">
+            </div>
+
+            <div>
+                <label for="password" class="block text-white font-semibold mb-2">Password</label>
+                <input type="password" id="password" required autocomplete="current-password" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all">
+            </div>
+
+            <div>
+                <label for="role" class="block text-white font-semibold mb-2">Login As</label>
+                <select id="role" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all">
+                    <option value="" class="bg-slate-800">Select Role</option>
+                    <option value="Owner" class="bg-slate-800">Owner</option>
+                    <option value="Manager" class="bg-slate-800">Manager</option>
+                    <option value="Receptionist" class="bg-slate-800">Receptionist</option>
+                    <option value="Trainer" class="bg-slate-800">Trainer</option>
+                </select>
+            </div>
+
+            <button type="submit" class="w-full px-6 py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg hover:shadow-purple-500/50 hover:scale-105 transition-all duration-300">Login</button>
+        </form>
+
+        <div class="bg-green-500/20 border border-green-500/50 text-green-100 px-4 py-4 rounded-xl mt-6 backdrop-blur-sm">
+            <h4 class="font-bold mb-2 flex items-center gap-2">
+                <span>🔑</span> Default Admin Login:
+            </h4>
+            <p class="text-sm"><strong>Username:</strong> admin</p>
+            <p class="text-sm"><strong>Password:</strong> admin123</p>
+            <p class="text-sm"><strong>Role:</strong> Owner</p>
+            <p class="text-xs mt-3 opacity-80">
+                ℹ️ After login, go to Settings → Staff Management to create other user accounts
+            </p>
+        </div>
+
+        <div class="text-center mt-6 pt-6 border-t border-white/20">
+            <p class="text-purple-200">Are you a member? <a href="mobile.html" class="text-white font-semibold hover:text-purple-300 transition-colors">Member Portal →</a></p>
+        </div>
+    </div>
+
+    <script>
+        // ONLY ONE default admin account
+        const customAdminPassword = localStorage.getItem('adminPassword');
+        const defaultAdmin = { 
+            username: 'admin', 
+            password: customAdminPassword || 'admin123', // Use custom password if set
+            role: 'Owner', 
+            name: 'System Administrator',
+            isDefault: true
+        };
+
+        // Load all staff accounts from localStorage (created by admin)
+        let staffAccounts = JSON.parse(localStorage.getItem('staffAccounts')) || [];
+        
+        // Combine default admin with created accounts
+        const allStaff = [defaultAdmin, ...staffAccounts];
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            
+            const staff = allStaff.find(s => 
+                s.username === username && 
+                s.password === password && 
+                s.role === role
+            );
+            
+            if (staff) {
+                // Store session
+                sessionStorage.setItem('loggedInStaff', JSON.stringify(staff));
+                sessionStorage.setItem('loginTime', new Date().toISOString());
+                
+                // Redirect to main system
+                window.location.href = 'index.html';
+            } else {
+                const errorMsg = document.getElementById('errorMessage');
+                errorMsg.textContent = '❌ Invalid credentials or role mismatch!';
+                errorMsg.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    errorMsg.classList.add('hidden');
+                }, 3000);
+            }
+        });
+
+        // Check if already logged in
+        const loggedIn = sessionStorage.getItem('loggedInStaff');
+        if (loggedIn) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

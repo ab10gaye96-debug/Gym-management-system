@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG Gym - License Key Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ff4500;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,69,0,0.4);
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffe8e0 100%);
+            border-radius: 12px;
+            border: 2px solid #ff4500;
+        }
+
+        .result.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .license-key {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .license-key-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff4500;
+            font-family: monospace;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .history {
+            margin-top: 40px;
+        }
+
+        .history h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .history-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ff4500;
+        }
+
+        .history-item .gym-name {
+            font-weight: 700;
+            color: #ff4500;
+            margin-bottom: 5px;
+        }
+
+        .history-item .key {
+            font-family: monospace;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .clear-btn {
+            padding: 8px 15px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            float: right;
+        }
+
+        .clear-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔑 License Key Generator</h1>
+            <p>AG Gym Management System</p>
+        </div>
+
+        <div class="content">
+            <form id="keyGeneratorForm">
+                <div class="form-group">
+                    <label>Gym Name *</label>
+                    <input type="text" id="gymName" placeholder="e.g., FitZone Gym" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person *</label>
+                    <input type="text" id="contactPerson" placeholder="e.g., John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phoneNumber" placeholder="+220 XXX XXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="gym@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Gym ID (from their system)</label>
+                    <input type="text" id="gymId" placeholder="GYM-1234567890-ABC123">
+                </div>
+
+                <div class="form-group">
+                    <label>License Type *</label>
+                    <select id="licenseType" required>
+                        <option value="">Select Type</option>
+                        <option value="MONTHLY">Monthly - D10,000/month</option>
+                        <option value="YEARLY">Yearly - D120,000/year (Save D24,000!)</option>
+                        <option value="LIFETIME">Lifetime - D350,000 (one-time)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount Paid (GMD) *</label>
+                    <input type="number" id="amountPaid" placeholder="120000" required>
+                </div>
+
+                <button type="submit" class="btn">🔓 Generate License Key</button>
+            </form>
+
+            <div id="result" class="result">
+                <h3 style="color: #ff4500; margin-bottom: 15px;">✅ License Key Generated!</h3>
+                
+                <div class="license-key">
+                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">LICENSE KEY</p>
+                    <div class="license-key-text" id="generatedKey">AGGYM-XXXX-XXXX-XXXX</div>
+                    <button class="copy-btn" onclick="copyKey()">📋 Copy Key</button>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>Gym Name</label>
+                        <div class="value" id="resultGymName">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Contact</label>
+                        <div class="value" id="resultContact">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>License Type</label>
+                        <div class="value" id="resultType">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Amount Paid</label>
+                        <div class="value" id="resultAmount">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Generated Date</label>
+                        <div class="value" id="resultDate">-</div>
+                    </div>
+                    <div class="info-item">
+                        <label>Expires</label>
+                        <div class="value" id="resultExpiry">-</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px;">
+                    <p style="font-weight: 600; margin-bottom: 10px;">📧 Send this to customer:</p>
+                    <textarea id="emailTemplate" readonly style="width: 100%; height: 200px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: monospace; font-size: 13px;"></textarea>
+                    <button class="copy-btn" onclick="copyEmail()" style="float: none; margin-top: 10px;">📋 Copy Email</button>
+                </div>
+            </div>
+
+            <div class="history">
+                <h3>📋 Recent Keys <button class="clear-btn" onclick="clearHistory()">Clear History</button></h3>
+                <div id="historyList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load history from localStorage
+        let keyHistory = JSON.parse(localStorage.getItem('licenseKeyHistory')) || [];
+
+        // Display history on load
+        displayHistory();
+
+        // Form submission
+        document.getElementById('keyGeneratorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const gymName = document.getElementById('gymName').value;
+            const contactPerson = document.getElementById('contactPerson').value;
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const email = document.getElementById('email').value;
+            const gymId = document.getElementById('gymId').value;
+            const licenseType = document.getElementById('licenseType').value;
+            const amountPaid = document.getElementById('amountPaid').value;
+
+            // Generate license key
+            const licenseKey = generateLicenseKey(gymName, licenseType);
+
+            // Calculate expiry
+            const now = new Date();
+            let expiryDate;
+            if (licenseType === 'MONTHLY') {
+                expiryDate = new Date(now.setMonth(now.getMonth() + 1));
+            } else if (licenseType === 'YEARLY') {
+                expiryDate = new Date(now.setFullYear(now.getFullYear() + 1));
+            } else {
+                expiryDate = 'Never (Lifetime)';
+            }
+
+            // Display results
+            document.getElementById('generatedKey').textContent = licenseKey;
+            document.getElementById('resultGymName').textContent = gymName;
+            document.getElementById('resultContact').textContent = contactPerson;
+            document.getElementById('resultType').textContent = licenseType;
+            document.getElementById('resultAmount').textContent = 'D' + parseInt(amountPaid).toLocaleString();
+            document.getElementById('resultDate').textContent = new Date().toLocaleDateString();
+            document.getElementById('resultExpiry').textContent = expiryDate instanceof Date ? expiryDate.toLocaleDateString() : expiryDate;
+
+            // Generate email template
+            const emailText = generateEmailTemplate(gymName, contactPerson, licenseKey, licenseType, expiryDate);
+            document.getElementById('emailTemplate').value = emailText;
+
+            // Show result
+            document.getElementById('result').classList.add('show');
+
+            // Save to history
+            const record = {
+                gymName,
+                contactPerson,
+                phoneNumber,
+                email,
+                gymId,
+                licenseKey,
+                licenseType,
+                amountPaid,
+                generatedDate: new Date().toISOString(),
+                expiryDate: expiryDate instanceof Date ? expiryDate.toISOString() : null
+            };
+
+            keyHistory.unshift(record);
+            if (keyHistory.length > 20) keyHistory.pop(); // Keep only last 20
+            localStorage.setItem('licenseKeyHistory', JSON.stringify(keyHistory));
+            displayHistory();
+
+            // Scroll to result
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Generate license key
+        function generateLicenseKey(gymName, licenseType) {
+            // Clean gym name (remove spaces, special chars, take first 3-4 letters)
+            const cleanName = gymName.replace(/[^a-zA-Z]/g, '').toUpperCase().substring(0, 4);
+            
+            // Get year
+            const year = new Date().getFullYear();
+            
+            // Generate random string
+            const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+            
+            // Type code
+            const typeCode = licenseType.substring(0, 1); // M, Y, or L
+            
+            // Format: AGGYM-[NAME]-[YEAR]-[TYPE][RANDOM]
+            return `AGGYM-${cleanName}-${year}-${typeCode}${random}`;
+        }
+
+        // Generate email template
+        function generateEmailTemplate(gymName, contactPerson, licenseKey, licenseType, expiryDate) {
+            const expiry = expiryDate instanceof Date ? expiryDate.toLocaleDateString() : expiryDate;
+            
+            return `Subject: Your AG Gym License Key - ${gymName}
+
+Dear ${contactPerson},
+
+Thank you for choosing AG Gym Management System!
+
+YOUR LICENSE KEY:
+${licenseKey}
+
+LICENSE DETAILS:
+- Gym: ${gymName}
+- Type: ${licenseType}
+- Valid Until: ${expiry}
+
+HOW TO ACTIVATE:
+1. Login to your gym system
+2. Go to Settings section
+3. Find "License Activation" area
+4. Enter the license key above
+5. Click "Activate License"
+6. Done! Your system is now fully activated
+
+SUPPORT:
+If you need any help, contact us:
+- Email: support@aggym.gm
+- Phone: +220 XXX XXXX
+
+Thank you for your business!
+
+Best regards,
+AG Gym Management Team`;
+        }
+
+        // Copy key to clipboard
+        function copyKey() {
+            const key = document.getElementById('generatedKey').textContent;
+            navigator.clipboard.writeText(key).then(() => {
+                alert('✅ License key copied to clipboard!');
+            });
+        }
+
+        // Copy email to clipboard
+        function copyEmail() {
+            const email = document.getElementById('emailTemplate').value;
+            navigator.clipboard.writeText(email).then(() => {
+                alert('✅ Email template copied to clipboard!');
+            });
+        }
+
+        // Display history
+        function displayHistory() {
+            const historyList = document.getElementById('historyList');
+            
+            if (keyHistory.length === 0) {
+                historyList.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">No keys generated yet</p>';
+                return;
+            }
+
+            historyList.innerHTML = keyHistory.map(record => `
+                <div class="history-item">
+                    <div class="gym-name">${record.gymName}</div>
+                    <div class="key">${record.licenseKey}</div>
+                    <div style="font-size: 12px; color: #999; margin-top: 5px;">
+                        ${record.contactPerson} • ${record.licenseType} • D${parseInt(record.amountPaid).toLocaleString()} • ${new Date(record.generatedDate).toLocaleDateString()}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Clear history
+        function clearHistory() {
+            if (confirm('Are you sure you want to clear all history?')) {
+                keyHistory = [];
+                localStorage.removeItem('licenseKeyHistory');
+                displayHistory();
+            }
+        }
+    </script>
+</body>
+</html>
